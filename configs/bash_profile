@@ -16,8 +16,16 @@ if [ -f "$HOME/.bash_profile.local" ]; then
   . "$HOME/.bash_profile.local"
 fi
 
+# SERVICE TOKENS
+export CONFLUENCE_PERSONAL_ACCESS_TOKEN="${CONFLUENCE_PERSONAL_ACCESS_TOKEN:-}"
+export JIRA_PERSONAL_ACCESS_TOKEN="${JIRA_PERSONAL_ACCESS_TOKEN:-}"
+export GITLAB_TOKEN="${GITLAB_TOKEN:-}"
+
 # NETWORK
-export NO_PROXY="$NO_PROXY,localhost,127.0.0.1,*.raiffeisen.ru,raiffeisen.ru,.raiffeisen.ru"
+export DOMAIN_NAME="${DOMAIN_NAME:-doomain}"
+export ARTIFACTORY_HOST="${ARTIFACTORY_HOST:-artifactory.${DOMAIN_NAME}}"
+export TELEPORT_HOST="${TELEPORT_HOST:-teleport.${DOMAIN_NAME}}"
+export NO_PROXY="$NO_PROXY,localhost,127.0.0.1,*.${DOMAIN_NAME},${DOMAIN_NAME},.${DOMAIN_NAME}"
 
 # K8S
 export KUBECONFIG="$HOME/.kube/kube.config"
@@ -34,14 +42,14 @@ fi
 if command -v pyenv >/dev/null 2>&1; then
   eval "$(pyenv init --path)"
 fi
-export RAIFFEISEN_CA_BUNDLE="$HOME/.certs/cacert-raiffeisen.pem"
-export SSL_CERT_FILE="$RAIFFEISEN_CA_BUNDLE"
-export REQUESTS_CA_BUNDLE="$RAIFFEISEN_CA_BUNDLE"
-export NODE_EXTRA_CA_CERTS="$RAIFFEISEN_CA_BUNDLE"
+export DOMAIN_CA_BUNDLE="${DOMAIN_CA_BUNDLE:-$HOME/.certs/cacert-${DOMAIN_NAME}.pem}"
+export SSL_CERT_FILE="$DOMAIN_CA_BUNDLE"
+export REQUESTS_CA_BUNDLE="$DOMAIN_CA_BUNDLE"
+export NODE_EXTRA_CA_CERTS="$DOMAIN_CA_BUNDLE"
 
 # PYPI
-export POETRY_HTTP_BASIC_RAIF_USERNAME="${ARTIFACTORY_USER:-}"
-export POETRY_HTTP_BASIC_RAIF_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
+export POETRY_HTTP_BASIC_DOMAIN_USERNAME="${ARTIFACTORY_USER:-}"
+export POETRY_HTTP_BASIC_DOMAIN_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
 export POETRY_HTTP_BASIC_COMMUNITY_USERNAME="${ARTIFACTORY_USER:-}"
 export POETRY_HTTP_BASIC_COMMUNITY_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
 export POETRY_HTTP_BASIC_TEAM_USERNAME="${ARTIFACTORY_USER:-}"
@@ -51,21 +59,21 @@ export POETRY_HTTP_BASIC_DET_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USE
 
 # PYTHON
 if [ -n "${ARTIFACTORY_USER:-}" ] && [ -n "${ARTIFACTORY_USER_PASSWORD:-}" ]; then
-  export PIP_INDEX_URL="https://${ARTIFACTORY_USER}:${ARTIFACTORY_USER_PASSWORD}@artifactory.raiffeisen.ru/artifactory/api/pypi/remote-pypi/simple"
+  export PIP_INDEX_URL="https://${ARTIFACTORY_USER}:${ARTIFACTORY_USER_PASSWORD}@${ARTIFACTORY_HOST}/artifactory/api/pypi/remote-pypi/simple"
 fi
-export PIP_TRUSTED_HOST="artifactory.raiffeisen.ru"
+export PIP_TRUSTED_HOST="$ARTIFACTORY_HOST"
 
 # UV
 if [ -n "${ARTIFACTORY_USER:-}" ] && [ -n "${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}" ]; then
-  export UV_INDEX="https://${ARTIFACTORY_USER}:${ARTIFACTORY_PASSWORD:-$ARTIFACTORY_USER_PASSWORD}@artifactory.raiffeisen.ru/artifactory/api/pypi/remote-pypi/simple"
+  export UV_INDEX="https://${ARTIFACTORY_USER}:${ARTIFACTORY_PASSWORD:-$ARTIFACTORY_USER_PASSWORD}@${ARTIFACTORY_HOST}/artifactory/api/pypi/remote-pypi/simple"
 fi
-export UV_INDEX_RAIF_USERNAME="${ARTIFACTORY_USER:-}"
-export UV_INDEX_RAIF_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
+export UV_INDEX_DOMAIN_USERNAME="${ARTIFACTORY_USER:-}"
+export UV_INDEX_DOMAIN_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
 export UV_INDEX_COMMUNITY_USERNAME="${ARTIFACTORY_USER:-}"
 export UV_INDEX_COMMUNITY_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
 export UV_INDEX_TEAM_USERNAME="${ARTIFACTORY_USER:-}"
 export UV_INDEX_TEAM_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
-export UV_INSECURE_HOST="artifactory.raiffeisen.ru"
+export UV_INSECURE_HOST="$ARTIFACTORY_HOST"
 export UV_NATIVE_TLS="true"
 
 # LOCAL DEVELOPMENT
@@ -104,7 +112,7 @@ alias h='history'
 alias ht='helm template'
 alias vp='vim ~/.bash_profile'
 alias sp='source ~/.bash_profile'
-alias tp='tsh login --proxy=teleport.raiffeisen.ru:443'
+alias tp='tsh login --proxy=${TELEPORT_HOST}:443'
 alias tkl='tsh kube ls'
 alias gb='git branch -a'
 alias sukabaza='podman run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres} -d postgres:16.2'

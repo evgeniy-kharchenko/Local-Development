@@ -26,6 +26,16 @@ cd Local-Development
 ./scripts/setup-dotfiles.sh
 ```
 
+Домен для внутренних hostnames передается параметром. По умолчанию используется
+`doomain`:
+
+```bash
+./scripts/install-tools.sh --domain doomain
+./scripts/install-vscode-extensions.sh --domain doomain
+./scripts/setup-dotfiles.sh --domain doomain
+./scripts/capture-current-state.sh --domain doomain
+```
+
 После `setup-dotfiles.sh` перезапусти терминал или выполни:
 
 ```bash
@@ -58,6 +68,9 @@ chmod 600 ~/.bash_profile.local
 `*.local`, `.env*`, учетные данные, kubeconfig, сертификаты, ключи и типовые
 кеши инструментов.
 
+В `.bash_profile` домен берется из `DOMAIN_NAME`. Hostnames и путь к CA bundle
+собираются через `ARTIFACTORY_HOST`, `TELEPORT_HOST` и `DOMAIN_CA_BUNDLE`.
+
 ## Обновление снимка
 
 После локальных изменений запусти helper:
@@ -67,4 +80,4 @@ chmod 600 ~/.bash_profile.local
 ```
 
 Перед коммитом проверь diff: локальные снимки могут содержать новые пути или
-организационные hostnames.
+доменные hostnames.
