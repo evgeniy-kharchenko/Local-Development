@@ -1,0 +1,45 @@
+docs/installed-tools.md
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-129
+scripts/install-vscode-extensions.sh
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-27
+.gitignore
+  s_08a82143518eb9::t_9ef80aa0079c55 16
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-15,17-60
+README.md
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-68
+configs/vscode/extensions.txt
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-69
+scripts/capture-current-state.sh
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-57
+configs/vscode/settings.json
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-194
+scripts/install-tools.sh
+  s_08a82143518eb9::t_9ef80aa0079c55 12-13,22,35-36,39,44-48,51,54-55,66,68,71,73,75-76,81,84-85
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-11,14-21,23-34,37-38,40-43,49-50,52-53,56-65,67,69-70,72,74,77-80,82-83,86-120
+scripts/setup-dotfiles.sh
+  s_08a82143518eb9::t_9fdc88d0ff2020 1-35
+configs/bash_profile
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-120
+configs/bash_profile.secrets.example
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-22
+AGENTS.md
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-41
+configs/vscode/extensions.json
+  s_08a82143518eb9::t_4ba7174fb7c83b 1-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "9d784d069bca689f9630637d03bd78e66795c8cb",
+  "prompts": {},
+  "sessions": {
+    "s_08a82143518eb9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a04744-95b1-7953-85dd-77cb72bd6ecb",
+        "model": "gpt-5.5"
+      },
+      "human_author": "KHARCHENKO Evgeny A <evgeny.kharchenko@raiffeisen.ru>"
+    }
+  }
+}
