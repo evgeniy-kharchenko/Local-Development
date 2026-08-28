@@ -1,0 +1,60 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+kube.config
+.kube/config
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temp files
+*.log
+logs/
+tmp/
+temp/
+.cache/
+
+# Language/tool caches
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+dist/
+build/
+target/
+
+# Local archives and generated exports
+*.zip
+*.tar
+*.tar.gz
+*.tgz

@@ -1,0 +1,120 @@
+# EXPORTS
+
+# HOMEBREW
+export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+
+# VS CODE
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$HOME/.local/bin"
+
+# KIMI
+export PATH="$HOME/.kimi-code/bin:$PATH"
+
+# LOCAL SECRETS
+# Keep real credentials in this ignored local file.
+if [ -f "$HOME/.bash_profile.local" ]; then
+  # shellcheck source=/dev/null
+  . "$HOME/.bash_profile.local"
+fi
+
+# NETWORK
+export NO_PROXY="$NO_PROXY,localhost,127.0.0.1,*.raiffeisen.ru,raiffeisen.ru,.raiffeisen.ru"
+
+# K8S
+export KUBECONFIG="$HOME/.kube/kube.config"
+
+# NODE
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+# PYENV & SSL
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init --path)"
+fi
+export RAIFFEISEN_CA_BUNDLE="$HOME/.certs/cacert-raiffeisen.pem"
+export SSL_CERT_FILE="$RAIFFEISEN_CA_BUNDLE"
+export REQUESTS_CA_BUNDLE="$RAIFFEISEN_CA_BUNDLE"
+export NODE_EXTRA_CA_CERTS="$RAIFFEISEN_CA_BUNDLE"
+
+# PYPI
+export POETRY_HTTP_BASIC_RAIF_USERNAME="${ARTIFACTORY_USER:-}"
+export POETRY_HTTP_BASIC_RAIF_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
+export POETRY_HTTP_BASIC_COMMUNITY_USERNAME="${ARTIFACTORY_USER:-}"
+export POETRY_HTTP_BASIC_COMMUNITY_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
+export POETRY_HTTP_BASIC_TEAM_USERNAME="${ARTIFACTORY_USER:-}"
+export POETRY_HTTP_BASIC_TEAM_PASSWORD="${ARTIFACTORY_USER_PASSWORD:-}"
+export POETRY_HTTP_BASIC_DET_USERNAME="${ARTIFACTORY_USER:-}"
+export POETRY_HTTP_BASIC_DET_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
+
+# PYTHON
+if [ -n "${ARTIFACTORY_USER:-}" ] && [ -n "${ARTIFACTORY_USER_PASSWORD:-}" ]; then
+  export PIP_INDEX_URL="https://${ARTIFACTORY_USER}:${ARTIFACTORY_USER_PASSWORD}@artifactory.raiffeisen.ru/artifactory/api/pypi/remote-pypi/simple"
+fi
+export PIP_TRUSTED_HOST="artifactory.raiffeisen.ru"
+
+# UV
+if [ -n "${ARTIFACTORY_USER:-}" ] && [ -n "${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}" ]; then
+  export UV_INDEX="https://${ARTIFACTORY_USER}:${ARTIFACTORY_PASSWORD:-$ARTIFACTORY_USER_PASSWORD}@artifactory.raiffeisen.ru/artifactory/api/pypi/remote-pypi/simple"
+fi
+export UV_INDEX_RAIF_USERNAME="${ARTIFACTORY_USER:-}"
+export UV_INDEX_RAIF_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
+export UV_INDEX_COMMUNITY_USERNAME="${ARTIFACTORY_USER:-}"
+export UV_INDEX_COMMUNITY_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
+export UV_INDEX_TEAM_USERNAME="${ARTIFACTORY_USER:-}"
+export UV_INDEX_TEAM_PASSWORD="${ARTIFACTORY_PASSWORD:-${ARTIFACTORY_USER_PASSWORD:-}}"
+export UV_INSECURE_HOST="artifactory.raiffeisen.ru"
+export UV_NATIVE_TLS="true"
+
+# LOCAL DEVELOPMENT
+export POSTGRES_DSN="${POSTGRES_DSN:-postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-postgres}@localhost:5432/guidedb?target_session_attrs=primary}"
+
+# ANTHROPIC CONNECTION
+export NODE_TLS_REJECT_UNAUTHORIZED="${NODE_TLS_REJECT_UNAUTHORIZED:-0}"
+
+# ANDROID DEVELOPMENT
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="${JAVA_HOME}/bin:${ANDROID_HOME}/emulator:${ANDROID_HOME}/tools/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/cmdline-tools/latest/bin:${PATH}"
+
+# ALIASES
+alias subcodex='HTTPS_PROXY=$RAIP_PROXY codex'
+
+alias baseclaude="claude --model base"
+alias coderclaude="claude --model coder"
+alias largeclaude="claude --model large"
+alias coderlargeclaude="claude --model coder-large"
+
+alias haikutokencode="claude --model claude-haiku-ccr"
+alias sonnettokencode="claude --model claude-sonnet-ccr"
+alias opustokencode="claude --model claude-opus-ccr"
+
+alias runmcp='npx @modelcontextprotocol/inspector'
+alias free8000='lsof -ti :8000 | xargs kill -9'
+alias prun='poetry run uvicorn src.main:app --reload'
+alias dckrn='docker run -it --entrypoint /bin/bash'
+alias l='ls -la'
+alias s='sudo -s'
+alias pi='podman images'
+alias k='kubectl'
+alias code='/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code'
+alias h='history'
+alias ht='helm template'
+alias vp='vim ~/.bash_profile'
+alias sp='source ~/.bash_profile'
+alias tp='tsh login --proxy=teleport.raiffeisen.ru:443'
+alias tkl='tsh kube ls'
+alias gb='git branch -a'
+alias sukabaza='podman run --name postgres -p 5432:5432 -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres} -d postgres:16.2'
+alias fix_vpn='sudo killall vpnagentd'
+
+alias g='function _g() {
+  git add .
+  ISSUE=$(git rev-parse --abbrev-ref HEAD | grep -oE "[A-Z]+-[0-9]+")
+  FILES=$(git diff --cached --name-only | tr "\n" "," | sed "s/,\$//")
+  MSG="$ISSUE: Changed files: $FILES"
+  git commit -m "$MSG"
+  git push
+}; _g'

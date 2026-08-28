@@ -1,0 +1,194 @@
+{
+  "terminal.integrated.defaultProfile.osx": "bash",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorTheme": "GitHub Light Default",
+  "workbench.productIconTheme": "material-product-icons",
+  "workbench.startupEditor": "none",
+  "workbench.settings.applyToAllProfiles": [],
+  "chat.editing.autoAcceptDelay": 15,
+
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "never"
+  },
+  "editor.formatOnPaste": true,
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnType": true,
+  "editor.wordBasedSuggestions": "off",
+  "editor.fontLigatures": true,
+  "editor.renderWhitespace": "all",
+  "editor.inlineSuggest.enabled": true,
+  "editor.minimap.enabled": false,
+  "editor.rulers": [120],
+  "editor.fontSize": 12,
+  "editor.lineHeight": 1.5,
+  "editor.tabSize": 2,
+
+  "emmet.triggerExpansionOnTab": true,
+  "emmet.includeLanguages": {
+    "plaintext": "html"
+  },
+
+  "markdown.extension.orderedList.marker": "one",
+  "markdown.preview.typographer": true,
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+
+  "black-formatter.path": ["./.venv/bin/black"],
+  "black-formatter.args": ["--line-length=120"],
+  "black-formatter.interpreter": ["/Users/ruajdar/.pyenv/shims/python"],
+  "mypy-type-checker.path": ["./.venv/bin/mypy"],
+  "mypy-type-checker.interpreter": ["/Users/ruajdar/.pyenv/shims/python"],
+  "isort.interpreter": ["/Users/ruajdar/.pyenv/shims/python"],
+  "ruff.interpreter": ["/Users/ruajdar/.pyenv/shims/python"],
+  "ruff.organizeImports": true,
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  "[json]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true
+  },
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "keep",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    }
+  },
+
+  "cSpell.diagnosticLevel": "Hint",
+  "cSpell.language": "en,ru",
+  "cSpell.ignoreWords": ["isort", "mypy", "pyenv", "ruajdar", "venv"],
+  "cSpell.userWords": [
+    "APPSEC",
+    "BRCH",
+    "CDQA",
+    "CDRW",
+    "charliermarsh",
+    "CHFP",
+    "CHLT",
+    "CMNT",
+    "darkriszty",
+    "DEFR",
+    "DELR",
+    "FDRT",
+    "INRS",
+    "INTB",
+    "loglevel",
+    "markdownlint",
+    "MNTR",
+    "Percantage",
+    "QAAS",
+    "raiffeisen",
+    "RELE"
+  ],
+
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmPasteNative": false,
+  "terminal.integrated.enableMultiLinePasteWarning": false,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "[dockercompose]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "editor.codeActions.triggerOnFocusChange": true,
+  "editor.indentSize": "tabSize",
+  "yaml-plus-json": {
+    "convertOnRename": true,
+    "yamlIndent": 2,
+    "fileExtensions": {
+      "yaml": ".yaml",
+      "json": ".json"
+    }
+  },
+  "workbench.editorAssociations": {
+    "*.copilotmd": "vscode.markdown.preview.editor",
+    "*.pdf": "pdf.preview"
+  },
+  "chat.agent.maxRequests": 100,
+  "chat.viewSessions.orientation": "stacked",
+  "git.path": "/Users/ruajdar/.git-ai/bin/git",
+  "chat.hookFilesLocations": {
+    "~/.github/hooks": true
+  },
+  "chat.useHooks": true,
+  "chat.useClaudeHooks": true,
+
+  "http.noProxy": [
+    "github.com",
+    "*.github.com",
+    "api.github.com",
+    "*.githubusercontent.com",
+    "githubcopilot.com",
+    "*.githubcopilot.com",
+    "default.exp-tas.com",
+    "openai.com",
+    "*.openai.com",
+    "chatgpt.com",
+    "*.chatgpt.com"
+  ],
+
+  "chat.tools.terminal.autoApprove": {
+    "cd": true,
+    "echo": true,
+    "ls": true,
+    "dir": true,
+    "pwd": true,
+    "cat": true,
+    "head": true,
+    "tail": true,
+    "findstr": true,
+    "wc": true,
+    "tr": true,
+    "cut": true,
+    "cmp": true,
+    "which": true,
+    "basename": true,
+    "dirname": true,
+    "realpath": true,
+    "readlink": true,
+    "stat": true,
+    "file": true,
+    "od": true,
+    "du": true,
+    "df": true,
+    "sleep": true,
+    "nl": true,
+    "grep": true,
+    "column": true,
+    "date": true,
+    "find": true,
+    "rg": true,
+    "sed": true,
+    "sort": true,
+    "tree": true,
+    "rm": false,
+    "rmdir": false,
+    "del": false
+  }
+}
