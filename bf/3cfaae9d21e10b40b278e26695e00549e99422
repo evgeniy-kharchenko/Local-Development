@@ -1,0 +1,36 @@
+configs/bash_profile
+  s_08a82143518eb9::t_756231d6a4c098 25-28,45-48,51-52,62,64,68,70-71,76,115
+  s_08a82143518eb9::t_6ffb4f3e704d1d 19-23
+scripts/setup-dotfiles.sh
+  s_08a82143518eb9::t_d8be417ada0be0 25-31,59-66
+  s_08a82143518eb9::t_6ffb4f3e704d1d 6-24,32,67
+scripts/capture-current-state.sh
+  s_08a82143518eb9::t_d8be417ada0be0 25-31
+  s_08a82143518eb9::t_6ffb4f3e704d1d 6-24,32
+README.md
+  s_08a82143518eb9::t_6ffb4f3e704d1d 29-38,71-73,83
+configs/bash_profile.secrets.example
+  s_08a82143518eb9::t_756231d6a4c098 18-22
+scripts/install-vscode-extensions.sh
+  s_08a82143518eb9::t_d8be417ada0be0 25-31
+  s_08a82143518eb9::t_6ffb4f3e704d1d 6-24,32
+scripts/install-tools.sh
+  s_08a82143518eb9::t_d8be417ada0be0 23-29
+  s_08a82143518eb9::t_6ffb4f3e704d1d 4-22,30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "bf3cfaae9d21e10b40b278e26695e00549e99422",
+  "prompts": {},
+  "sessions": {
+    "s_08a82143518eb9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a04744-95b1-7953-85dd-77cb72bd6ecb",
+        "model": "gpt-5.5"
+      },
+      "human_author": "KHARCHENKO Evgeny A <evgeny.kharchenko@raiffeisen.ru>"
+    }
+  }
+}
