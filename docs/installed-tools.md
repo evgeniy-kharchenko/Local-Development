@@ -1,6 +1,6 @@
-# Installed Tools Snapshot
+# Снимок установленных инструментов
 
-Captured from `/Users/ruajdar` on 2026-08-28. Secret values are not included.
+Снято с `/Users/ruajdar` 2026-08-28. Секретные значения не включены.
 
 ## Homebrew Formulae
 
@@ -95,7 +95,7 @@ postman
 zulu@21
 ```
 
-## Global npm Packages
+## Глобальные npm-пакеты
 
 ```text
 @fission-ai/openspec@1.3.1
@@ -107,7 +107,7 @@ opencommit@3.2.10
 typescript@5.9.3
 ```
 
-## pyenv Versions
+## Версии pyenv
 
 ```text
 3.11.3
@@ -120,10 +120,10 @@ typescript@5.9.3
 ## pipx
 
 ```text
-nothing has been installed with pipx
+через pipx ничего не установлено
 ```
 
 ## VS Code
 
-Extensions are stored in `configs/vscode/extensions.txt`.
-Settings are stored in `configs/vscode/settings.json`.
+Расширения сохранены в `configs/vscode/extensions.txt`.
+Настройки сохранены в `configs/vscode/settings.json`.

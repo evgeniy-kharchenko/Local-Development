@@ -1,19 +1,21 @@
-# Local Development
+# Локальная разработка
 
-Personal macOS development environment snapshot and bootstrap scripts.
+Снимок персональной среды разработки на macOS и скрипты для ее восстановления.
 
-This repository stores reproducible local settings without secret values:
+В репозитории хранятся воспроизводимые локальные настройки без секретных
+значений:
 
-- Homebrew CLI tools and casks
-- global npm packages
-- VS Code extensions and user settings
-- a sanitized `.bash_profile`
-- setup scripts for a new or refreshed workstation
+- CLI-инструменты и cask-пакеты Homebrew
+- глобальные npm-пакеты
+- расширения VS Code и пользовательские настройки
+- очищенный `.bash_profile`
+- скрипты установки и настройки новой или переустановленной рабочей машины
 
-Secrets are intentionally excluded. Put machine-local credentials into
-`~/.bash_profile.local`; use `configs/bash_profile.secrets.example` as a guide.
+Секреты намеренно исключены. Локальные учетные данные нужно хранить в
+`~/.bash_profile.local`; шаблон находится в
+`configs/bash_profile.secrets.example`.
 
-## Quick Start
+## Быстрый старт
 
 ```bash
 git clone https://github.com/evgeniy-kharchenko/Local-Development.git
@@ -24,45 +26,45 @@ cd Local-Development
 ./scripts/setup-dotfiles.sh
 ```
 
-Restart the terminal after `setup-dotfiles.sh`, or run:
+После `setup-dotfiles.sh` перезапусти терминал или выполни:
 
 ```bash
 source ~/.bash_profile
 ```
 
-## Contents
+## Содержимое
 
-- `AGENTS.md` - Codex/agent working instructions for this repository.
-- `configs/bash_profile` - sanitized shell profile.
-- `configs/bash_profile.secrets.example` - local secret variable template.
-- `configs/vscode/settings.json` - VS Code user settings snapshot.
-- `configs/vscode/extensions.txt` - VS Code extension IDs with versions.
-- `docs/installed-tools.md` - local inventory captured from this machine.
-- `scripts/install-tools.sh` - installs Homebrew formulae/casks and npm packages.
-- `scripts/install-vscode-extensions.sh` - installs VS Code extensions.
-- `scripts/setup-dotfiles.sh` - backs up and links shell/VS Code config files.
+- `AGENTS.md` - инструкции для Codex/агентов при работе с этим репозиторием.
+- `configs/bash_profile` - очищенный shell-профиль без секретных значений.
+- `configs/bash_profile.secrets.example` - шаблон локальных secret-переменных.
+- `configs/vscode/settings.json` - снимок пользовательских настроек VS Code.
+- `configs/vscode/extensions.txt` - список расширений VS Code с версиями.
+- `docs/installed-tools.md` - инвентаризация инструментов с этой машины.
+- `scripts/install-tools.sh` - установка Homebrew formulae/casks и npm-пакетов.
+- `scripts/install-vscode-extensions.sh` - установка расширений VS Code.
+- `scripts/setup-dotfiles.sh` - backup и подключение shell/VS Code конфигов.
 
-## Secret Handling
+## Работа с секретами
 
-The committed `.bash_profile` references secret variables, but does not contain
-their values. Create the local file once:
+Закоммиченный `.bash_profile` ссылается на secret-переменные, но не содержит их
+значений. Один раз создай локальный файл:
 
 ```bash
 cp configs/bash_profile.secrets.example ~/.bash_profile.local
 chmod 600 ~/.bash_profile.local
 ```
 
-Then fill in real values locally. The repository `.gitignore` excludes
-`*.local`, `.env*`, credentials, kubeconfigs, certificates, keys and common
-tool caches.
+После этого заполни реальные значения локально. `.gitignore` исключает
+`*.local`, `.env*`, учетные данные, kubeconfig, сертификаты, ключи и типовые
+кеши инструментов.
 
-## Refreshing The Snapshot
+## Обновление снимка
 
-Run the helper after local changes:
+После локальных изменений запусти helper:
 
 ```bash
 ./scripts/capture-current-state.sh
 ```
 
-Review the diff before committing because generated local snapshots may include
-new paths or organization-specific hostnames.
+Перед коммитом проверь diff: локальные снимки могут содержать новые пути или
+организационные hostnames.

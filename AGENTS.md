@@ -1,38 +1,40 @@
 # AGENTS.md
 
-## Repository Purpose
+## Назначение репозитория
 
-This repository stores a personal local-development bootstrap configuration.
-Keep it reproducible, readable, and free of secret values.
+Этот репозиторий хранит персональную bootstrap-конфигурацию локальной среды
+разработки. Поддерживай ее воспроизводимой, читаемой и свободной от секретных
+значений.
 
-## Required Local Instruction
+## Обязательная локальная инструкция
 
-Follow `/Users/ruajdar/.codex/RTK.md` when the `rtk` command is available.
-If `rtk` is unavailable in the current non-interactive shell, use normal shell
-commands with explicit paths where needed.
+Следуй `/Users/ruajdar/.codex/RTK.md`, когда команда `rtk` доступна. Если
+`rtk` недоступен в текущей неинтерактивной shell-сессии, используй обычные
+shell-команды и при необходимости указывай абсолютные пути.
 
-## Security Rules
+## Правила безопасности
 
-- Never commit real tokens, passwords, API keys, private keys, certificates, or
-  kubeconfigs.
-- Store real machine-local values in `~/.bash_profile.local` or another ignored
-  local file.
-- When copying shell configuration, replace secret values with references such
-  as `${ARTIFACTORY_USER_PASSWORD}` or placeholder comments.
-- Before committing, run `git diff --cached` and scan for credential-like
-  strings.
+- Никогда не коммить реальные токены, пароли, API-ключи, приватные ключи,
+  сертификаты или kubeconfig.
+- Храни реальные значения конкретной машины в `~/.bash_profile.local` или
+  другом локальном файле, который игнорируется Git.
+- При переносе shell-конфигурации заменяй secret-значения ссылками вроде
+  `${ARTIFACTORY_USER_PASSWORD}` или комментариями-заглушками.
+- Перед коммитом выполняй `git diff --cached` и проверяй diff на строки,
+  похожие на учетные данные.
 
-## Editing Guidelines
+## Правила редактирования
 
-- Prefer small, direct scripts over complex bootstrap frameworks.
-- Keep scripts POSIX-ish Bash and safe to re-run.
-- Back up user files before replacing or linking them.
-- Document assumptions in `README.md` and keep `docs/installed-tools.md`
-  aligned with install scripts.
+- Предпочитай небольшие прямые скрипты сложным bootstrap-фреймворкам.
+- Пиши скрипты в POSIX-подобном Bash и делай их безопасными для повторного
+  запуска.
+- Перед заменой или линковкой пользовательских файлов делай backup.
+- Документируй допущения в `README.md` и держи `docs/installed-tools.md`
+  синхронизированным со скриптами установки.
 
-## Verification
+## Проверка
 
-Useful checks before pushing:
+Полезные проверки перед push:
 
 ```bash
 bash -n scripts/*.sh
