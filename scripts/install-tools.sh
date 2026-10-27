@@ -51,6 +51,7 @@ formulae=(
   gawk
   gh
   git-cliff
+  git-lfs
   gitleaks
   gitversion
   glances
@@ -71,12 +72,15 @@ formulae=(
   kubernetes-cli
   libass
   libbluray
+  libnghttp3
+  libngtcp2
   librist
   libsoxr
   libvidstab
-  llvm
   llvm@19
+  llvm@22
   mbedtls
+  mise
   mmctl
   nginx
   opencore-amr
@@ -127,7 +131,7 @@ npm_packages=(
   @fission-ai/openspec@1.3.1
   @github/copilot@1.0.63
   @modelcontextprotocol/inspector@0.21.2
-  @openai/codex@0.142.1
+  @openai/codex@0.151.0
   opencommit@3.2.10
   typescript@5.9.3
 )

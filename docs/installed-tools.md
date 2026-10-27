@@ -1,6 +1,6 @@
 # Снимок установленных инструментов
 
-Снято с `/Users/ruajdar` 2026-08-28. Секретные значения не включены.
+Снято с `/Users/ruajdar` 2026-10-27. Секретные значения не включены.
 
 ## Homebrew Formulae
 
@@ -21,6 +21,7 @@ frei0r
 gawk
 gh
 git-cliff
+git-lfs
 gitleaks
 gitversion
 glances
@@ -41,12 +42,15 @@ kubectx
 kubernetes-cli
 libass
 libbluray
+libnghttp3
+libngtcp2
 librist
 libsoxr
 libvidstab
-llvm
 llvm@19
+llvm@22
 mbedtls
+mise
 mmctl
 nginx
 opencore-amr
@@ -101,8 +105,8 @@ zulu@21
 @fission-ai/openspec@1.3.1
 @github/copilot@1.0.63
 @modelcontextprotocol/inspector@0.21.2
-@openai/codex@0.142.1
-npm@11.19.0
+@openai/codex@0.151.0
+npm@11.20.0
 opencommit@3.2.10
 typescript@5.9.3
 ```

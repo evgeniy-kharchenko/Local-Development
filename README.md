@@ -66,7 +66,8 @@ chmod 600 ~/.bash_profile.local
 
 После этого заполни реальные значения локально. `.gitignore` исключает
 `*.local`, `.env*`, учетные данные, kubeconfig, сертификаты, ключи и типовые
-кеши инструментов.
+кеши инструментов. Helper также синхронизирует VS Code
+`extensions.json` со списком установленных расширений.
 
 В `.bash_profile` домен берется из `DOMAIN_NAME`. Hostnames и путь к CA bundle
 собираются через `ARTIFACTORY_HOST`, `TELEPORT_HOST` и `DOMAIN_CA_BUNDLE`.
