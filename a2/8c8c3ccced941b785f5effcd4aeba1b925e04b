@@ -1,0 +1,31 @@
+configs/vscode/extensions.txt
+  s_ec134f5e8a2050::t_dafff58981f494 2,6,14,17,21,32-33,35,41-45,48,50-51,53-56,58,60,69-70
+docs/installed-tools.md
+  s_ec134f5e8a2050::t_dafff58981f494 3,24,45-46,51,53,108-109
+scripts/capture-current-state.sh
+  s_ec134f5e8a2050::t_abba866e2f133f 42-47,55,57,71,74-81,84,95-99
+configs/vscode/extensions.json
+  s_ec134f5e8a2050::t_dafff58981f494 16,53
+configs/vscode/settings.json
+  s_ec134f5e8a2050::t_432d22839dd950 95-97,184-230,232,234,236,238,240-242,244,246-248,251-288
+README.md
+  s_ec134f5e8a2050::t_abba866e2f133f 69-70
+scripts/install-tools.sh
+  s_ec134f5e8a2050::t_dafff58981f494 54,75-76,81,83,134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a28c8c3ccced941b785f5effcd4aeba1b925e04b",
+  "prompts": {},
+  "sessions": {
+    "s_ec134f5e8a2050": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a17c52-6e8d-7a02-a7a6-aaefa59a7e57",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "KHARCHENKO Evgeny A <evgeny.kharchenko@raiffeisen.ru>"
+    }
+  }
+}
